@@ -1,0 +1,22 @@
+{
+  "name": "ippls/template-base",
+  "version": "1.0.0",
+  "description": "Template Base MVC com Hot Reload",
+  "authors": [
+    {
+      "name": "António Ambrósio Ngola",
+      "email": "ippls.dev@outlook.co.ao"
+    }
+  ],
+  "scripts": {
+    "serve": "php -S 127.0.0.1:8000",
+    "watch": "browser-sync start --proxy 127.0.0.1:8000 --files \"**/*.php, **/*.html, assets/css/**/*.css, assets/js/**/*.js\" --no-notify --port 3000 --open",
+    "dev": "concurrently -k \"npm run serve\" \"npm run watch\"",
+    "env-setup": "php scripts/env-setup.php",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.2",
+    "concurrently": "^8.2.2"
+  }
+}
