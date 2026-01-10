@@ -1,33 +1,71 @@
 # Template Base - MVC Simplificado
 
-Estrutura MVC fundamental e direta para iniciantes no desenvolvimento web.
+<div align="center">
 
-## 🏫 IPPLS
+![IPPLS Logo](assets/images/logo/ippls-logo-removebg-preview.png)
+
 **Instituto Politécnico Privado Lucrêcio dos Santos**
 
-Template desenvolvido para o curso de Gestão de Redes e Sistemas Informáticos.
+_Template desenvolvido como starter kit para desenvolvedores iniciantes_
 
-## 📋 Requisitos
+[![PHP](https://img.shields.io/badge/PHP-%3E%3D7.4-777BB4?logo=php&logoColor=white)](https://php.net)
+[![MySQL](https://img.shields.io/badge/MySQL-%3E%3D5.7-4479A1?logo=mysql&logoColor=white)](https://mysql.com)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-- PHP >= 7.4
-- MySQL >= 5.7
-- Apache/Nginx
+</div>
+
+---
+
+## 📑 Índice
+
+- [Sobre o Projeto](#-sobre-o-projeto)
+- [Início rápido](#-quick-start)
+- [Estrutura do Projeto](#-estrutura-do-projeto)
+- [Conceitos MVC](#-conceitos-mvc)
+- [Funcionalidades](#-funcionalidades)
+- [Desenvolvimento](#-desenvolvimento)
+- [Sistema de Mensagens Flash](#sistema-de-mensagens-flash)
+- [Cores e Estilos](#cores-e-estilos)
+- [Criar Novas Funcionalidades](#-criar-novas-funcionalidades)
+- [Solução de Problemas](#-solução-de-problemas)
+- [Próximos Passos](#-próximos-passos)
+
+---
+
+## 🎯 Sobre o Projeto
+
+Estrutura MVC fundamental e direta para iniciantes no desenvolvimento web. Este template inclui um **CRUD completo** funcionando, sistema de mensagens flash, validações e design responsivo com as cores oficiais do IPPLS.
+
+### Requisitos
+
+- **PHP** >= 7.4
+- **MySQL** >= 5.7
+- **Apache/Nginx** (XAMPP, WAMP ou MAMP)
 - Conhecimento básico de PHP
 
-## 🚀 Instalação
+---
 
-### 1. Configurar Servidor Local
+## 🚀 Início rápido
+
+### 1️⃣ Instalação dos Arquivos
 
 Coloque os arquivos na pasta do seu servidor web:
-- **XAMPP**: `C:\xampp\htdocs\meu-projeto`
-- **WAMP**: `C:\wamp64\www\meu-projeto`
-- **MAMP**: `/Applications/MAMP/htdocs/meu-projeto`
 
-### 2. Criar Banco de Dados
+| Servidor  | Caminho                                   |
+| --------- | ----------------------------------------- |
+| **XAMPP** | `C:\xampp\htdocs\template_base`           |
+| **WAMP**  | `C:\wamp64\www\template_base`             |
+| **MAMP**  | `/Applications/MAMP/htdocs/template_base` |
+
+### 2️⃣ Banco de Dados
+
+Execute o SQL abaixo no phpMyAdmin ou MySQL Workbench:
+
 ```sql
-CREATE DATABASE meu_projeto_base CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- Template Base
+CREATE DATABASE template_base CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-USE meu_projeto_base;
+USE template_base;
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -42,38 +80,107 @@ INSERT INTO users (name, email) VALUES
 ('Eng. Vanilson Manuel', 'vanilsonmanuel@ippls.edu.ao');
 ```
 
-### 3. Configurar Conexão
+### 3️⃣ Configuração e Variáveis de Ambiente
 
-Edite `config/database.php`:
-```php
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'meu_projeto_base');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+```bash
+# Criar .env automaticamente
+npm run env-setup
+
+# Ou manualmente
+copy .env.example .env     # Windows
+cp .env.example .env       # Linux/Mac
 ```
 
-### 4. Acessar Aplicação
+Edite `.env` com suas credenciais do MySQL:
+
+```env
+DB_HOST=localhost
+DB_NAME=template_base
+DB_USER=root
+DB_PASS=          # Sua senha (vazio no XAMPP padrão)
 ```
-http://localhost/meu-projeto
+
+> ⚠️ **Importante:** O arquivo `.env` está no `.gitignore` e nunca será versionado.
+
+---
+
+## 🔒 Segurança e Boas Práticas
+
+### Por Que Usar .env?
+
+✅ **Credenciais protegidas** - Não vão para o Git  
+✅ **Padrão da indústria** - Usado em projetos profissionais  
+✅ **Fácil configuração** - Cada dev tem suas próprias credenciais  
+✅ **Preparação para mercado** - Você já aprende a forma correta
+
+### Estrutura de Arquivos
+
 ```
+.env.example    ← Commitado no Git (template com valores padrão)
+.env           ← Ignorado pelo Git (suas credenciais reais)
+```
+
+### ⚠️ Se Perder o .env
+
+```bash
+# Recriar facilmente
+npm run env-setup
+# Ou: copy .env.example .env
+```
+
+### 4️⃣ Ambiente de Desenvolvimento
+
+📦 Instalação
+
+1. Instalar Node.js na sua máquina
+
+Baixe e instale: https://nodejs.org (versão LTS recomendada)
+
+Instale as dependências (apenas uma vez):
+
+```bash
+# Pré-requisito: Node.js LTS - https://nodejs.org
+npm install
+```
+
+Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+se encontrar alguma vulnerabilidades nos pacotes adicionados, execute: npm audit fix para resolver.
+
+**Acesse:** `http://localhost:3000` ✨
+
+O navegador abrirá automaticamente e **recarregará ao salvar qualquer arquivo** PHP, CSS ou JS!
+
+> 💡 **Sem Node.js?** Você ainda pode acessar `localhost/template_base` diretamente, mas precisará atualizar o navegador manualmente (F5) após cada alteração.
+
+---
+
+✅ **Pronto!** O CRUD de usuários já está funcionando com hot reload ativo.
+
+---
 
 ## 📁 Estrutura do Projeto
+
 ```
-projeto_base/
-├── index.php                    # Ponto de entrada e roteamento centralizado
-├── favicon.ico                  # Ícone do site
-├── config/
-│   └── database.php            # Configuração do banco de dados
-├── models/
+template_base/
+├── 📄 index.php                 # Roteamento centralizado
+├── 📄 favicon.ico               # Ícone do site
+├── 📂 config/
+│   └── database.php            # Configuração do banco
+├── 📂 models/
 │   └── User.php                # Model com CRUD completo
-├── views/
-│   └── pages/                  # 📁 Diretório para suas páginas
-│       └── home.php            # Página inicial com CRUD funcional
-├── controllers/
-│   └── HomeController.php      # Controller com ações CRUD e mensagens flash
-└── assets/
+├── 📂 views/
+│   └── pages/
+│       └── home.php            # Página inicial
+├── 📂 controllers/
+│   └── HomeController.php      # Controller com mensagens flash
+└── 📂 assets/
     ├── css/
-    │   └── style.css           # Estilos com cores IPPLS
+    │   └── style.css           # Estilos IPPLS
     ├── js/
     │   └── main.js             # Scripts JavaScript
     └── images/
@@ -81,112 +188,224 @@ projeto_base/
             └── ippls-logo-removebg-preview.png
 ```
 
-## 🎯 Conceitos Aprendidos
+---
 
-- **Model**: Gerencia os dados e a lógica de negócio (CRUD completo)
-- **View**: Responsável pela apresentação (HTML + PHP)
-- **Controller**: Intermediário entre Model e View (processa requisições)
-- **Roteamento**: O `index.php` gerencia todas as rotas da aplicação
-- **Sessões**: Sistema de mensagens flash persistentes entre requisições
+## 🎓 Conceitos MVC
 
-## 🔄 Fluxo de Requisição
+### Fluxo de Requisição
+
 ```
-Usuário acessa URL
-    ↓
-index.php (roteamento)
-    ↓
-HomeController (lógica + sessões)
-    ↓
-User Model (dados)
-    ↓
-home.php (apresentação + limpeza de mensagens)
+┌─────────────┐
+│   Usuário   │
+│ (Browser)   │
+└─────┬───────┘
+      │
+      ▼
+┌─────────────────┐
+│   index.php     │ ← Roteamento
+│  (Router)       │
+└─────┬───────────┘
+      │
+      ▼
+┌─────────────────┐
+│   Controller    │ ← Lógica + Sessões
+│  (Processa)     │
+└─────┬───────────┘
+      │
+      ▼
+┌─────────────────┐
+│     Model       │ ← Dados (CRUD)
+│   (Database)    │
+└─────┬───────────┘
+      │
+      ▼
+┌─────────────────┐
+│      View       │ ← Apresentação
+│     (HTML)      │
+└─────────────────┘
 ```
 
-## ✨ Funcionalidades Incluídas
+### Componentes
 
-Este template já vem com um **CRUD completo de usuários** funcionando:
+| Componente     | Responsabilidade                   | Exemplo                                   |
+| -------------- | ---------------------------------- | ----------------------------------------- |
+| **Model**      | Gerencia dados e lógica de negócio | `User.php` com métodos CRUD               |
+| **View**       | Apresentação (HTML + PHP)          | `home.php` exibe lista de usuários        |
+| **Controller** | Intermediário entre Model e View   | `HomeController.php` processa requisições |
+| **Router**     | Gerencia rotas da aplicação        | `index.php` direciona para controllers    |
+
+---
+
+## ✨ Funcionalidades
+
+### CRUD Completo de Usuários
+
 - ✅ **Create** - Criar novos usuários
 - ✅ **Read** - Listar todos os usuários
 - ✅ **Update** - Editar usuários existentes
 - ✅ **Delete** - Deletar usuários
-- ✅ **Validação** de formulários com feedback
-- ✅ **Mensagens flash** persistentes com sessões
-- ✅ **Redirecionamento** PRG (Post-Redirect-Get)
+
+### Recursos Incluídos
+
+- ✅ Validação de formulários com feedback
+- ✅ Mensagens flash persistentes (sessões)
+- ✅ Redirecionamento PRG (Post-Redirect-Get)
 - ✅ Interface responsiva
-- ✅ Logo IPPLS incluído
+- ✅ Prevenção XSS e SQL Injection
+- ✅ Design com cores oficiais IPPLS
 
-## 💬 Sistema de Mensagens Flash
+---
 
-O template inclui um sistema robusto de mensagens que persiste entre redirecionamentos usando **sessões do PHP**.
+## 💻 Desenvolvimento
 
-### Como Funciona
+### Detalhes do Hot Reload
+
+Quando você roda `npm run dev`, o Browser-Sync cria um proxy do seu servidor Apache e monitora alterações nos arquivos.
+
+#### Arquivos Monitorados
+
+O Browser-Sync atualiza automaticamente quando você salva:
+
+- `**/*.php` (models, views, controllers)
+- `**/*.html`
+- `assets/css/**/*.css`
+- `assets/js/**/*.js`
+
+#### Configuração Personalizada
+
+Ajuste o proxy em `package.json` se seu projeto estiver em subpasta diferente:
+
+```json
+"dev": "browser-sync start --proxy 'localhost/SEU-PROJETO' --files '**/*.php' ..."
+```
+
+#### Problemas Comuns
+
+| Problema                | Solução                                                                     |
+| ----------------------- | --------------------------------------------------------------------------- |
+| `Cannot GET /`          | Verifique a URL do proxy em `package.json`                                  |
+| Navegador não recarrega | Confirme que salvou (Ctrl+S) e que o arquivo está na lista de monitoramento |
+| Porta 3000 em uso       | Adicione `--port 3001` ao script `dev`                                      |
+| XAMPP não conecta       | Certifique-se que Apache está rodando                                       |
+
+**Parar o servidor:** Pressione `Ctrl + C` no terminal.
+
+#### Dicas
+
+- ✅ **Sempre use** `localhost:3000` durante desenvolvimento
+- ✅ Mantenha XAMPP/Apache rodando (Browser-Sync faz proxy dele)
+- ✅ Salve os arquivos (Ctrl+S) para ver mudanças instantâneas
+- ✅ O navegador abrirá automaticamente ao rodar `npm run dev`
+- 🚀 **Produtividade:** Trabalhe em múltiplos dispositivos sincronizados
+
+---
+
+### Sistema de Mensagens Flash
+
+Mensagens que persistem entre redirecionamentos usando sessões PHP.
+
+#### Como Funciona
 
 ```php
-// 1. Controller armazena a mensagem na sessão
+// 1. Controller armazena mensagem
 $this->setMessage('Usuário criado com sucesso!', 'success');
 header('Location: ?');
 exit;
 
-// 2. View verifica se existe mensagem
+// 2. View verifica e exibe
 <?php if (isset($controller) && $controller->hasMessage()): ?>
     <div class="alert alert-<?= $controller->getMessageType() ?>">
-        <span><?= $controller->getMessageType() === 'success' ? '✓' : '⚠' ?></span>
-        <span><?= htmlspecialchars($controller->getMessage()) ?></span>
+        <?= htmlspecialchars($controller->getMessage()) ?>
     </div>
-    <?php $controller->clearMessage(); // Limpa após exibir ?>
+    <?php $controller->clearMessage(); ?>
 <?php endif; ?>
 ```
 
-### Métodos Disponíveis
+#### Métodos Disponíveis
 
 ```php
-// Armazenar mensagem (privado - apenas dentro do controller)
-$this->setMessage('Texto da mensagem', 'success'); // ou 'error'
+// Armazenar (privado - só no controller)
+$this->setMessage('Texto', 'success'); // ou 'error'
 
-// Verificar se existe mensagem
+// Verificar existência
 $controller->hasMessage(); // true/false
 
-// Recuperar mensagem (não limpa)
+// Recuperar (não limpa)
 $controller->getMessage(); // string
-
-// Recuperar tipo (não limpa)
 $controller->getMessageType(); // 'success' ou 'error'
 
-// Limpar mensagem da sessão
-$controller->clearMessage(); // void
+// Limpar da sessão
+$controller->clearMessage();
 ```
 
-## 🎨 Cores do IPPLS
+#### Padrão PRG (Post-Redirect-Get)
 
-O template usa as cores oficiais do IPPLS definidas no CSS:
+```php
+// ✅ Correto
+if ($this->model->create($data)) {
+    $this->setMessage('Criado com sucesso!', 'success');
+    header('Location: ?page=sua-pagina');
+    exit; // Importante!
+}
+
+// ❌ Errado (mensagem se perde no refresh)
+if ($this->model->create($data)) {
+    $this->message = 'Criado!';
+}
+```
+
+---
+
+### Cores e Estilos
+
+O template usa as cores oficiais do IPPLS:
 
 ```css
 /* Cores Principais */
---ippls-blue-dark: #07183b;      /* Azul Escuro Principal */
---ippls-blue-medium: #4A8FC4;    /* Azul Médio */
---ippls-red: #C1272D;            /* Vermelho IPPLS */
---ippls-gold: #F4B41A;           /* Dourado Principal */
---ippls-gold-dark: #D69E0E;      /* Dourado Escuro (sombras) */
+--ippls-blue-dark: #07183b; /* Azul Escuro Principal */
+--ippls-blue-medium: #4a8fc4; /* Azul Médio */
+--ippls-red: #c1272d; /* Vermelho IPPLS */
+--ippls-gold: #f4b41a; /* Dourado Principal */
+--ippls-gold-dark: #d69e0e; /* Dourado Escuro */
 
 /* Escala de Cinzas */
---gray-900: #0c2248;             /* Fundo escuro */
---gray-800: #1a2f52;             /* Cards e headers */
---gray-700: #2d4464;             /* Bordas */
---gray-400: #a0a0a0;             /* Texto secundário */
---gray-50: #f9f9f9;              /* Texto claro */
+--gray-900: #0c2248; /* Fundo escuro */
+--gray-800: #1a2f52; /* Cards e headers */
+--gray-700: #2d4464; /* Bordas */
+--gray-400: #a0a0a0; /* Texto secundário */
+--gray-50: #f9f9f9; /* Texto claro */
 ```
 
-Use essas variáveis CSS para manter a identidade visual consistente!
+**Uso:** Utilize essas variáveis CSS para manter consistência visual.
 
-## 📝 Como Criar Novas Funcionalidades
+---
 
-### 1. Criar um Novo Model
+## 🛠️ Criar Novas Funcionalidades
 
-Crie um arquivo em `models/` (ex: `Product.php`):
+### Guia Rápido
+
+1. **Model** → Crie em `models/NomeModel.php`
+2. **Controller** → Crie em `controllers/NomeController.php`
+3. **View** → Crie em `views/pages/nome.php`
+4. **Rota** → Adicione em `index.php`
+
+### Exemplo: Sistema de Produtos
+
+#### 1. Criar Tabela
+
+```sql
+CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+#### 2. Model (`models/Product.php`)
+
 ```php
 <?php
-// models/Product.php
-
 class Product {
     private $db;
 
@@ -194,7 +413,6 @@ class Product {
         $this->db = getConnection();
     }
 
-    // CREATE
     public function create($data) {
         $stmt = $this->db->prepare(
             "INSERT INTO products (name, price) VALUES (?, ?)"
@@ -205,20 +423,17 @@ class Product {
         ]);
     }
 
-    // READ - Todos
     public function getAll() {
         $stmt = $this->db->query("SELECT * FROM products ORDER BY id DESC");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // READ - Por ID
     public function getById($id) {
         $stmt = $this->db->prepare("SELECT * FROM products WHERE id = ?");
         $stmt->execute([$id]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    // UPDATE
     public function update($id, $data) {
         $stmt = $this->db->prepare(
             "UPDATE products SET name = ?, price = ? WHERE id = ?"
@@ -230,7 +445,6 @@ class Product {
         ]);
     }
 
-    // DELETE
     public function delete($id) {
         $stmt = $this->db->prepare("DELETE FROM products WHERE id = ?");
         return $stmt->execute([$id]);
@@ -238,20 +452,16 @@ class Product {
 }
 ```
 
-### 2. Criar um Novo Controller com Sistema de Mensagens
+#### 3. Controller (`controllers/ProductController.php`)
 
-Crie um arquivo em `controllers/` (ex: `ProductController.php`):
 ```php
 <?php
-// controllers/ProductController.php
-
 require_once 'models/Product.php';
 
 class ProductController {
     private $productModel;
 
     public function __construct() {
-        // ✅ Iniciar sessão
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
@@ -270,12 +480,10 @@ class ProductController {
             $price = floatval($_POST['price'] ?? 0);
 
             if (empty($name) || $price <= 0) {
-                $this->setMessage('Preencha todos os campos corretamente.', 'error');
+                $this->setMessage('Preencha todos os campos.', 'error');
             } else {
                 if ($this->productModel->create(['name' => $name, 'price' => $price])) {
-                    // ✅ Mensagem armazenada na sessão
                     $this->setMessage('Produto criado com sucesso!', 'success');
-                    // ✅ Redireciona (PRG pattern)
                     header('Location: ?page=products');
                     exit;
                 } else {
@@ -293,14 +501,14 @@ class ProductController {
             $price = floatval($_POST['price'] ?? 0);
 
             if (empty($name) || $price <= 0) {
-                $this->setMessage('Preencha todos os campos corretamente.', 'error');
+                $this->setMessage('Preencha todos os campos.', 'error');
             } else {
                 if ($this->productModel->update($id, ['name' => $name, 'price' => $price])) {
-                    $this->setMessage('Produto atualizado com sucesso!', 'success');
+                    $this->setMessage('Produto atualizado!', 'success');
                     header('Location: ?page=products');
                     exit;
                 } else {
-                    $this->setMessage('Erro ao atualizar produto.', 'error');
+                    $this->setMessage('Erro ao atualizar.', 'error');
                 }
             }
         }
@@ -311,18 +519,17 @@ class ProductController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = intval($_POST['id'] ?? 0);
             if ($id > 0 && $this->productModel->delete($id)) {
-                $this->setMessage('Produto deletado com sucesso!', 'success');
+                $this->setMessage('Produto deletado!', 'success');
                 header('Location: ?page=products');
                 exit;
             } else {
-                $this->setMessage('Erro ao deletar produto.', 'error');
+                $this->setMessage('Erro ao deletar.', 'error');
             }
         }
         $this->index();
     }
 
-    // ✅ SISTEMA DE MENSAGENS FLASH COM SESSÕES
-
+    // Sistema de Mensagens Flash
     private function setMessage($message, $type) {
         $_SESSION['flash_message'] = $message;
         $_SESSION['flash_type'] = $type;
@@ -341,37 +548,33 @@ class ProductController {
     }
 
     public function clearMessage() {
-        unset($_SESSION['flash_message']);
-        unset($_SESSION['flash_type']);
+        unset($_SESSION['flash_message'], $_SESSION['flash_type']);
     }
 
-    // Outros métodos auxiliares
     public function getProductById($id) {
         return $this->productModel->getById($id);
     }
 }
 ```
 
-### 3. Criar uma Nova View com Mensagens Flash
+#### 4. View (`views/pages/products.php`)
 
-Crie um arquivo em `views/pages/` (ex: `products.php`):
+Use a estrutura do `home.php` como base. Elementos essenciais:
+
 ```php
 <!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Produtos - IPPLS</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <!-- ✅ Header Específico de Produtos (Versão Simplificada) -->
+    <!-- Header -->
     <header class="page-header">
         <div class="page-header-content">
             <img src="assets/images/logo/ippls-logo-removebg-preview.png"
-                 alt="IPPLS"
-                 class="page-header-logo">
+                 alt="IPPLS" class="page-header-logo">
             <div class="page-header-text">
                 <h1>Gestão de Produtos</h1>
                 <p>IPPLS - Template Base MVC</p>
@@ -379,263 +582,136 @@ Crie um arquivo em `views/pages/` (ex: `products.php`):
         </div>
     </header>
 
-    <!-- ✅ Container Principal para Conteúdo -->
     <div class="main-container">
-        <!-- Sistema de Mensagens Flash -->
+        <!-- Mensagens Flash -->
         <?php if (isset($controller) && $controller->hasMessage()): ?>
             <div class="alert alert-<?= $controller->getMessageType() ?>">
-                <span><?= $controller->getMessageType() === 'success' ? '✓' : '⚠' ?></span>
-                <span><?= htmlspecialchars($controller->getMessage()) ?></span>
+                <?= htmlspecialchars($controller->getMessage()) ?>
             </div>
             <?php $controller->clearMessage(); ?>
         <?php endif; ?>
 
-        <!-- Formulário de Criação/Edição -->
-        <div class="card" id="form">
-            <div class="card-header">
-                <h2><?= isset($_GET['edit']) ? '✏️ Editar Produto' : '➕ Criar Produto' ?></h2>
-            </div>
-            <div class="card-body">
-                <?php
-                $editProduct = null;
-                if (isset($_GET['edit']) && isset($controller)) {
-                    $editProduct = $controller->getProductById(intval($_GET['edit']));
-                }
-                ?>
-                <form method="POST" action="?page=products&action=<?= $editProduct ? 'update' : 'create' ?>">
-                    <?php if ($editProduct): ?>
-                        <input type="hidden" name="id" value="<?= $editProduct['id'] ?>">
-                    <?php endif; ?>
-
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label class="form-label" for="name">Nome *</label>
-                            <input type="text" id="name" name="name"
-                                   class="form-input"
-                                   value="<?= htmlspecialchars($editProduct['name'] ?? '') ?>"
-                                   placeholder="Digite o nome do produto"
-                                   required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="price">Preço *</label>
-                            <input type="number" id="price" name="price"
-                                   class="form-input"
-                                   value="<?= $editProduct['price'] ?? '' ?>"
-                                   placeholder="0.00"
-                                   step="0.01" required>
-                        </div>
-                    </div>
-
-                    <div class="button-group">
-                        <button type="submit" class="btn btn-primary">
-                            <?= $editProduct ? 'ATUALIZAR' : 'CRIAR' ?>
-                        </button>
-                        <?php if ($editProduct): ?>
-                            <a href="?page=products" class="btn btn-secondary">CANCELAR</a>
-                        <?php endif; ?>
-                    </div>
-                </form>
-            </div>
+        <!-- Formulário -->
+        <div class="card">
+            <form method="POST" action="?page=products&action=<?= isset($_GET['edit']) ? 'update' : 'create' ?>">
+                <!-- Campos do formulário -->
+                <input type="text" name="name" required>
+                <input type="number" name="price" step="0.01" required>
+                <button type="submit">SALVAR</button>
+            </form>
         </div>
 
-        <!-- Lista de Produtos -->
+        <!-- Lista -->
         <div class="card">
-            <div class="card-header">
-                <h2>📋 Produtos Cadastrados (<?= count($products ?? []) ?>)</h2>
-            </div>
-            <div class="card-body">
-                <?php if (!empty($products)): ?>
-                    <div class="table-wrapper">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Nome</th>
-                                    <th>Preço</th>
-                                    <th>Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php foreach ($products as $product): ?>
-                                    <tr>
-                                        <td><strong>#<?= $product['id'] ?></strong></td>
-                                        <td><?= htmlspecialchars($product['name']) ?></td>
-                                        <td><?= number_format($product['price'], 2, ',', '.') ?> Kz</td>
-                                        <td>
-                                            <div class="action-buttons">
-                                                <a href="?page=products&edit=<?= $product['id'] ?>#form"
-                                                   class="btn btn-sm btn-edit">EDITAR</a>
-                                                <form method="POST"
-                                                      action="?page=products&action=delete"
-                                                      class="inline-form"
-                                                      onsubmit="return confirm('Confirma a exclusão de <?= htmlspecialchars($product['name']) ?>?');">
-                                                    <input type="hidden" name="id" value="<?= $product['id'] ?>">
-                                                    <button type="submit" class="btn btn-sm btn-delete">
-                                                        DELETAR
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
-                    </div>
-                <?php else: ?>
-                    <div class="empty-state">
-                        <div class="empty-state-icon">📭</div>
-                        <h3>Nenhum Produto</h3>
-                        <p>Crie o primeiro produto usando o formulário acima.</p>
-                    </div>
-                <?php endif; ?>
-            </div>
+            <table class="data-table">
+                <!-- Tabela de produtos -->
+            </table>
         </div>
     </div>
 
     <!-- Footer -->
     <div class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <img src="assets/images/logo/ippls-logo-removebg-preview.png" alt="IPPLS" class="footer-logo">
-                <p class="footer-desc">Arquitetura base para desenvolver seus projetos.</p>
-            </div>
-
-            <div class="footer-section">
-                <h3 class="footer-heading">Links Rápidos</h3>
-                <ul class="footer-links">
-                    <li><a href="#form">Começar</a></li>
-                    <li><a href="README.md">Documentação</a></li>
-                    <li><a href="?">Usuários</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h3 class="footer-heading">Tecnologias</h3>
-                <ul class="footer-links">
-                    <li>PHP • MySQL</li>
-                    <li>HTML5 • CSS3</li>
-                    <li>JavaScript • Git</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>Desenvolvido com ❤️ para o <strong>IPPLS</strong></p>
-            <p class="footer-version">Template Base MVC • v1.0.0 • 2025</p>
-        </div>
+        <!-- Conteúdo do footer -->
     </div>
-
-    <script src="assets/js/main.js"></script>
 </body>
 </html>
 ```
 
-### 4. Adicionar css para o cabeçálio desta nova view
- Inserir antes dos estilos do footer (Rodapé):
+#### 5. CSS para Header de Página
 
-
+Adicione em `assets/css/style.css` **antes dos estilos do footer**:
 
 ```css
 /* ============================================
-   14. HEADER DE PÁGINAS INTERNAS
+   HEADER DE PÁGINAS INTERNAS
    ============================================ */
 
-/* Header Simplificado para Páginas Internas */
 .page-header {
-    background: var(--gray-900);
-    color: white;
-    padding: 2rem 1rem;
-    text-align: center;
-    border-bottom: 3px solid var(--ippls-gold);
-    margin-bottom: 0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  background: var(--gray-900);
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
+  border-bottom: 3px solid var(--ippls-gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 @media (min-width: 768px) {
-    .page-header {
-        padding: 3rem 1.5rem;
-    }
+  .page-header {
+    padding: 3rem 1.5rem;
+  }
 }
 
 .page-header-content {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
 
 @media (min-width: 768px) {
-    .page-header-content {
-        flex-direction: row;
-        justify-content: space-between;
-        text-align: left;
-    }
+  .page-header-content {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
 }
 
-/* Logo do Header de Página */
 .page-header-logo {
-    height: 60px;
-    width: auto;
-    filter: drop-shadow(0 4px 8px rgba(255, 255, 255, 0.3));
-    transition: transform 0.3s ease;
+  height: 60px;
+  width: auto;
+  filter: drop-shadow(0 4px 8px rgba(255, 255, 255, 0.3));
+  transition: transform 0.3s ease;
 }
 
 @media (min-width: 768px) {
-    .page-header-logo {
-        height: 80px;
-    }
+  .page-header-logo {
+    height: 80px;
+  }
 }
 
 .page-header-logo:hover {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
-/* Texto do Header de Página */
 .page-header-text h1 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 @media (min-width: 768px) {
-    .page-header-text h1 {
-        font-size: 2.25rem;
-    }
+  .page-header-text h1 {
+    font-size: 2.25rem;
+  }
 }
 
 .page-header-text p {
-    margin: 0.5rem 0 0 0;
-    font-size: 0.875rem;
-    color: var(--gray-400);
+  margin: 0.5rem 0 0 0;
+  font-size: 0.875rem;
+  color: var(--gray-400);
 }
 
 @media (min-width: 768px) {
-    .page-header-text p {
-        font-size: 1rem;
-    }
+  .page-header-text p {
+    font-size: 1rem;
+  }
 }
 ```
 
+#### 6. Adicionar Rota (`index.php`)
 
-
-### 5. Adicionar Rota no index.php
-
-Edite `index.php` e adicione suporte para múltiplas páginas:
 ```php
 <?php
-// index.php - Ponto de entrada e roteamento global
-
 require_once 'config/database.php';
 
-// Captura página e ação da URL
 $page = $_GET['page'] ?? 'home';
 $action = $_GET['action'] ?? 'index';
 
-// Roteamento por página
+// Roteamento
 switch ($page) {
     case 'home':
         require_once 'controllers/HomeController.php';
@@ -649,15 +725,11 @@ switch ($page) {
 
     default:
         http_response_code(404);
-        echo "<!DOCTYPE html><html><head><title>404</title></head>";
-        echo "<body style='font-family: Arial; text-align: center; padding: 50px;'>";
-        echo "<h1 style='color: #C1272D;'>404 - Página não encontrada</h1>";
-        echo "<a href='?' style='color: #4A8FC4;'>Voltar para Home</a>";
-        echo "</body></html>";
+        echo "404 - Página não encontrada";
         exit;
 }
 
-// Executar ação no controller
+// Executar ação
 switch ($action) {
     case 'create':
         $controller->create();
@@ -674,111 +746,195 @@ switch ($action) {
 }
 ```
 
-Acesse:
-- **Home**: `http://localhost/meu-projeto`
-- **Produtos**: `http://localhost/meu-projeto?page=products`
+#### 7. Acessar
 
-## 📚 Próximos Passos
+Com o servidor de desenvolvimento rodando (`npm run dev`):
 
-1. ✅ CRUD completo com mensagens flash funcionando
-2. 🔄 Adicionar mais modelos (Product, Category, etc.)
-3. 🔄 Implementar sistema de autenticação
-4. 🔄 Adicionar validações mais robustas
-5. 🔄 Implementar upload de arquivos
-6. 🔄 Adicionar paginação nas listagens
+- **Home**: `http://localhost:3000`
+- **Produtos**: `http://localhost:3000?page=products`
 
-## 💡 Dicas
+As mudanças aparecerão automaticamente no navegador! 🚀
 
-### Segurança
-- **Sempre use** `htmlspecialchars()` para prevenir XSS
-- **Sempre use** prepared statements para prevenir SQL Injection
-- **Inicie sessões** no construtor do controller
-- **Valide e sanitize** todos os dados de entrada
-
-### Organização
-- **Organize** suas views em `views/pages/`
-- **Mantenha** a estrutura MVC (Model → Controller → View)
-- **Use** as variáveis CSS do IPPLS para manter consistência visual
-- **Comente** seu código para facilitar manutenção
-
-### Mensagens Flash
-- **Armazene** mensagens na sessão antes de redirecionar
-- **Verifique** com `hasMessage()` antes de exibir
-- **Limpe** as mensagens com `clearMessage()` após exibição
-- **Redirecione** após POST para evitar reenvio de formulário (PRG pattern)
-
-### Padrão PRG (Post-Redirect-Get)
-```php
-// ✅ Correto: Redirecionar após POST
-if ($this->model->create($data)) {
-    $this->setMessage('Criado com sucesso!', 'success');
-    header('Location: ?page=sua-pagina');
-    exit;
-}
-
-// ❌ Errado: Não redirecionar após POST
-if ($this->model->create($data)) {
-    $this->message = 'Criado!'; // Mensagem perdida no refresh
-}
-$this->index();
-```
-
-## ⚠️ Importante
-
-Este template usa **roteamento centralizado** no `index.php`:
-- O `index.php` gerencia TODAS as rotas
-- Os controllers NÃO têm roteamento interno
-- Cada método do controller é uma ação específica
-- Use `header('Location: ?page=nome')` após operações POST
-- **Sempre inicie sessões** no construtor do controller
-- **Sempre limpe mensagens** após exibição na view
-- **Use `require`** ao invés de `return` para carregar views
+---
 
 ## 🐛 Solução de Problemas
 
-### Mensagens não aparecem
+### Mensagens Flash não aparecem
+
+**Causa:** Sessão não iniciada ou mensagem não limpa.
+
+**Solução:**
+
 ```php
-// ✅ Certifique-se de:
 // 1. Iniciar sessão no controller
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+public function __construct() {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
 }
 
-// 2. Verificar existência antes de exibir
-if (isset($controller) && $controller->hasMessage()) {
-    // exibir mensagem
-}
-
-// 3. Limpar após exibição
-$controller->clearMessage();
+// 2. Verificar antes de exibir
+<?php if (isset($controller) && $controller->hasMessage()): ?>
+    <!-- exibir mensagem -->
+    <?php $controller->clearMessage(); ?>
+<?php endif; ?>
 ```
 
-### Páginas não aparecem
+---
+
+### Páginas não carregam
+
+**Causa:** Uso de `return` ao invés de `require`.
+
+**Solução:**
+
 ```php
-// ✅ Use require ao invés de return
+// ✅ Correto
 public function index() {
     $data = $this->model->getAll();
     $controller = $this;
-    require __DIR__ . '/../views/pages/suapagina.php'; // ✅
-    // return __DIR__ . '/../views/pages/suapagina.php'; // ❌
+    require __DIR__ . '/../views/pages/suapagina.php';
+}
+
+// ❌ Errado
+public function index() {
+    return __DIR__ . '/../views/pages/suapagina.php';
 }
 ```
 
+---
+
 ### Edição não funciona
+
+**Causa:** Formulário sem campo ID ou action incorreta.
+
+**Solução:**
+
 ```php
-// ✅ Verifique se o formulário tem:
 // 1. Campo hidden com ID
-<input type="hidden" name="id" value="<?= $produto['id'] ?>">
+<input type="hidden" name="id" value="<?= $item['id'] ?>">
 
 // 2. Action correto
 <form method="POST" action="?page=products&action=update">
 
-// 3. Botão de cancelar para voltar
+// 3. Botão cancelar
 <a href="?page=products" class="btn btn-secondary">CANCELAR</a>
 ```
 
 ---
 
+### Hot Reload não funciona
+
+**Causa:** Proxy incorreto ou XAMPP não está rodando.
+
+**Solução:**
+
+1. Verifique se o XAMPP/Apache está rodando
+2. Ajuste o proxy em `package.json`:
+   ```json
+   "dev": "browser-sync start --proxy 'localhost/SEU-PROJETO' ..."
+   ```
+3. Use sempre `localhost:3000` (proxy) para desenvolvimento
+
+---
+
+## 💡 Dicas e Boas Práticas
+
+### Fluxo de Trabalho
+
+```bash
+# 1. Inicie o servidor de desenvolvimento
+npm run dev
+
+# 2. Trabalhe nos arquivos
+# O navegador atualiza automaticamente!
+
+# 3. Para parar (quando terminar)
+# Ctrl + C no terminal
+```
+
+### Segurança
+
+```php
+// ✅ Sempre
+htmlspecialchars($data);           // Previne XSS
+$stmt->execute([$param]);          // Previne SQL Injection
+session_start();                   // Inicia sessões
+filter_var($email, FILTER_VALIDATE_EMAIL); // Valida dados
+```
+
+### Organização
+
+- 📁 Views em `views/pages/`
+- 🔄 Mantenha estrutura MVC clara
+- 🎨 Use variáveis CSS do IPPLS
+- 📝 Comente código complexo
+
+### Padrão PRG
+
+**Sempre** redirecione após POST:
+
+```php
+if ($this->model->create($data)) {
+    $this->setMessage('Sucesso!', 'success');
+    header('Location: ?page=sua-pagina');
+    exit; // Essencial!
+}
+```
+
+### Roteamento Centralizado
+
+- ✅ **index.php** gerencia TODAS as rotas
+- ✅ Controllers NÃO têm roteamento interno
+- ✅ Use `header('Location: ?page=nome')` após POST
+- ✅ Use `require` para carregar views
+
+---
+
+## 📚 Próximos Passos
+
+### Iniciante
+
+- [ ] Adicionar mais modelos (Product, Category)
+- [ ] Implementar paginação nas listagens
+- [ ] Adicionar campo de busca
+
+### Intermediário
+
+- [ ] Sistema de autenticação (login/logout)
+- [ ] Validações mais robustas
+- [ ] Upload de arquivos/imagens
+
+### Avançado
+
+- [ ] Sistema de permissões (roles)
+- [ ] API REST
+- [ ] Testes automatizados
+
+---
+
+## 📞 Suporte
+
+**IPPLS - Instituto Politécnico Privado Lucrêcio dos Santos**
+
+- 📧 Email: ippls.dev@outlook.co.ao
+- 🌐 Website: www.ippls.co.ao
+- 📍 Localização: Luanda, Angola
+
+---
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+---
+
+<div align="center">
+
 **Desenvolvido com ❤️ para estudantes do IPPLS**
 
-**Template Base MVC - Aprenda criando!**
+_Template Base MVC • v1.0.0 • 2025_
+
+**Aprenda criando! 🚀**
+
+</div>
