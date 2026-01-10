@@ -178,35 +178,35 @@
         <h2 class="skills-title">Requisitos Técnicos</h2>
         <div class="skills-grid">
             <div class="skill-card">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" class="skill-icon">
+                <img src="assets/images/skills/html5.svg" alt="HTML" class="skill-icon">
                 <span class="skill-name">HTML5</span>
             </div>
             <div class="skill-card">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" class="skill-icon">
+                <img src="assets/images/skills/css3.svg" alt="CSS" class="skill-icon">
                 <span class="skill-name">CSS3</span>
             </div>
             <div class="skill-card">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-icon">
+                <img src="assets/images/skills/javascript.svg" alt="JavaScript" class="skill-icon">
                 <span class="skill-name">JavaScript</span>
             </div>
             <div class="skill-card">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" class="skill-icon">
+                <img src="assets/images/skills/php.svg" alt="PHP" class="skill-icon">
                 <span class="skill-name">PHP</span>
             </div>
             <div class="skill-card">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="skill-icon">
+                <img src="assets/images/skills/mysql.svg" alt="MySQL" class="skill-icon">
                 <span class="skill-name">MySQL</span>
             </div>
             <div class="skill-card">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" alt="Apache" class="skill-icon">
+                <img src="assets/images/skills/apache.svg" alt="Apache" class="skill-icon">
                 <span class="skill-name">Apache</span>
             </div>
             <div class="skill-card">
-                <img src="https://www.apachefriends.org/images/xampp-logo-ac950edf.svg" alt="XAMPP" class="skill-icon">
+                <img src="assets/images/skills/xampp.svg" alt="XAMPP" class="skill-icon">
                 <span class="skill-name">XAMPP</span>
             </div>
             <div class="skill-card">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="skill-icon">
+                <img src="assets/images/skills/git.svg" alt="Git" class="skill-icon">
                 <span class="skill-name">Git</span>
             </div>
         </div>
