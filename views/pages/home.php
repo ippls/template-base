@@ -177,38 +177,38 @@
     <div class="skills-section">
         <h2 class="skills-title">Requisitos Técnicos</h2>
         <div class="skills-grid">
-                <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" target="_blank" rel="noopener noreferrer" class="skill-card">
-                    <img src="assets/images/skills/html5.svg" alt="HTML" class="skill-icon">
-                    <span class="skill-name">HTML5</span>
-                </a>
-                <a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS" target="_blank" rel="noopener noreferrer" class="skill-card">
-                    <img src="assets/images/skills/css3.svg" alt="CSS" class="skill-icon">
-                    <span class="skill-name">CSS3</span>
-                </a>
-                <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" class="skill-card">
-                    <img src="assets/images/skills/javascript.svg" alt="JavaScript" class="skill-icon">
-                    <span class="skill-name">JavaScript</span>
-                </a>
-                <a href="https://www.php.net/manual/pt_BR/" target="_blank" rel="noopener noreferrer" class="skill-card">
-                    <img src="assets/images/skills/php.svg" alt="PHP" class="skill-icon">
-                    <span class="skill-name">PHP</span>
-                </a>
-                <a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer" class="skill-card">
-                    <img src="assets/images/skills/mysql.svg" alt="MySQL" class="skill-icon">
-                    <span class="skill-name">MySQL</span>
-                </a>
-                <a href="https://httpd.apache.org/docs/" target="_blank" rel="noopener noreferrer" class="skill-card">
-                    <img src="assets/images/skills/apache.svg" alt="Apache" class="skill-icon">
-                    <span class="skill-name">Apache</span>
-                </a>
-                <a href="https://www.apachefriends.org/" target="_blank" rel="noopener noreferrer" class="skill-card">
-                    <img src="assets/images/skills/xampp.svg" alt="XAMPP" class="skill-icon">
-                    <span class="skill-name">XAMPP</span>
-                </a>
-                <a href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer" class="skill-card">
-                    <img src="assets/images/skills/git.svg" alt="Git" class="skill-icon">
-                    <span class="skill-name">Git</span>
-                </a>
+            <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" target="_blank" rel="noopener noreferrer" class="skill-card">
+                <img src="assets/images/skills/html5.svg" alt="HTML" class="skill-icon">
+                <span class="skill-name">HTML5</span>
+            </a>
+            <a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS" target="_blank" rel="noopener noreferrer" class="skill-card">
+                <img src="assets/images/skills/css3.svg" alt="CSS" class="skill-icon">
+                <span class="skill-name">CSS3</span>
+            </a>
+            <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" class="skill-card">
+                <img src="assets/images/skills/javascript.svg" alt="JavaScript" class="skill-icon">
+                <span class="skill-name">JavaScript</span>
+            </a>
+            <a href="https://www.php.net/manual/pt_BR/" target="_blank" rel="noopener noreferrer" class="skill-card">
+                <img src="assets/images/skills/php.svg" alt="PHP" class="skill-icon">
+                <span class="skill-name">PHP</span>
+            </a>
+            <a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer" class="skill-card">
+                <img src="assets/images/skills/mysql.svg" alt="MySQL" class="skill-icon">
+                <span class="skill-name">MySQL</span>
+            </a>
+            <a href="https://httpd.apache.org/docs/" target="_blank" rel="noopener noreferrer" class="skill-card">
+                <img src="assets/images/skills/apache.svg" alt="Apache" class="skill-icon">
+                <span class="skill-name">Apache</span>
+            </a>
+            <a href="https://www.apachefriends.org/" target="_blank" rel="noopener noreferrer" class="skill-card">
+                <img src="assets/images/skills/xampp.svg" alt="XAMPP" class="skill-icon">
+                <span class="skill-name">XAMPP</span>
+            </a>
+            <a href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer" class="skill-card">
+                <img src="assets/images/skills/git.svg" alt="Git" class="skill-icon">
+                <span class="skill-name">Git</span>
+            </a>
         </div>
     </div>
 
